@@ -89,3 +89,19 @@ def get_webinar_panelists(webinar_id):
             'error': str(err),
             'message': f"Error getting webinar panelists for webinar with ID: {webinar_id}"
         }), 500
+        
+# List webinar participants
+# https://developers.zoom.us/docs/api/meetings/#tag/webinars/get/past_webinars/{webinarId}/participants
+@webinars_bp.route('/past_webinars/<webinar_id>/participants', methods=['GET'])
+def get_webinar_participants(webinar_id):
+    headers=g.header_config
+    try:
+        response = requests.get(f"{ZOOM_API_BASE_URL}/past_webinars/{webinar_id}/participants", headers=headers)
+        response.raise_for_status()
+        data = response.json()
+        return jsonify(data)
+    except requests.RequestException as err:
+        return jsonify({
+            'error': str(err),
+            'message': f"Error getting webinar participants for webinar with ID: {webinar_id}"
+        }), 500
