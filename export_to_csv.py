@@ -193,23 +193,23 @@ def export_endpoint_data(endpoint: str, item_id: Optional[str] = None, output_fi
     
     # Generate output filename if not provided
     if not output_filename:
-        # Get current date for filename suffix
-        date_suffix = datetime.now().strftime("%Y%m%d")
+        # Get current timestamp for filename suffix
+        timestamp_suffix = datetime.now().strftime("%Y%m%d_%H%M%S")
         if item_id:
-            output_filename = f"{endpoint}_{item_id}_{date_suffix}.csv"
+            output_filename = f"{endpoint}_{item_id}_{timestamp_suffix}.csv"
         else:
-            output_filename = f"{endpoint}_{date_suffix}.csv"
+            output_filename = f"{endpoint}_{timestamp_suffix}.csv"
     else:
-        # If custom filename provided, ensure it has date suffix
+        # If custom filename provided, ensure it has timestamp suffix
         if not output_filename.endswith('.csv'):
             output_filename += '.csv'
         
-        # Add date suffix if not already present
-        date_suffix = datetime.now().strftime("%Y%m%d")
-        if f"_{date_suffix}.csv" not in output_filename:
-            # Remove .csv extension, add date suffix, then add .csv back
+        # Add timestamp suffix if not already present
+        timestamp_suffix = datetime.now().strftime("%Y%m%d_%H%M%S")
+        if f"_{timestamp_suffix}.csv" not in output_filename:
+            # Remove .csv extension, add timestamp suffix, then add .csv back
             base_name = output_filename[:-4] if output_filename.endswith('.csv') else output_filename
-            output_filename = f"{base_name}_{date_suffix}.csv"
+            output_filename = f"{base_name}_{timestamp_suffix}.csv"
     
     # Write to CSV
     write_to_csv(data_array, output_filename)

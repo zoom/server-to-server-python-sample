@@ -1,9 +1,5 @@
 # Zoom API Server to Server OAuth Starter App Python
-This sample application serves as a boilerplate Flask app for interacting with the Zoom API. It implements the Server-to-Server OAuth flow to generate access tokens and make authorized API calls to Zoom.
-
-The use of this sample app is subject to our Terms of Use
-https://marketplace.zoom.us/docs/api-reference/terms-of-use
-
+Boilerplate Flask app for interacting with the Zoom API. It implements the Server-to-Server OAuth flow.
 
 ## Prerequisites
 To use this app, ensure you have the following:
@@ -23,36 +19,27 @@ To use this app, ensure you have the following:
 
 2. Add scopes to your app. 
 Under the meeting section, add the following scopes:
-- meeting:write:meeting:admin 
 - meeting:read:meeting:admin 
-- meeting:update:meeting:admin
-- meeting:delete:meeting:admin  
 - meeting:read:list_past_participants:admin
 
 Under the webinar section, add the following scopes:
 - webinar:read:webinar:admin
-- webinar:write:webinar:admin
-- webinar:update:webinar:admin
-- webinar:delete:webinar:admin
 - webinar:read:list_panelists:admin
 
 Under the user section, add the following scopes:
 - user:read:list_users:admin
 - user:read:user:admin
-- user:write:user:admin
 - user:read:settings:admin
-- user:update:settings:admin
 
 
 Note: If you add additional API routes to this starter app, you may need to add the corresponding scopes. You can find a list of the available granular scopes in our [API reference](https://developers.zoom.us/docs/integrations/oauth-scopes-granular/).
 
-### Clone this repository
-Open your terminal and run the following command:
-`$ git clone https://github.com/zoom/server-to-server-python-sample`
-
 ### Setup
-1. In terminal, navigate into repository:
-`$ cd server-to-server-python`
+1. In terminal, create and activate a virtual environment:
+```
+python -m venv .venv
+source .venv/bin/activate
+```
 
 2. Install the app dependencies: 
 `$ pip3 install -r requirements.txt`
@@ -64,8 +51,6 @@ Open your terminal and run the following command:
 
 4. Run the app:
 ```sh
-python -m venv .venv
-source .venv/bin/activate
 python3 app.py
 ```
 
