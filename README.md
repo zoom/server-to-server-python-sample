@@ -63,7 +63,11 @@ Open your terminal and run the following command:
 > :warning: **Do not store credentials in plain text on production environments**
 
 4. Run the app:
-`python3 app.py`
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python3 app.py
+```
 
 ### Usage
 Once the app is running, it wlll be available to test at http://127.0.0.1:5000, and you will be able to make requests to the Zoom APIs.
@@ -74,24 +78,16 @@ Your server now provides the following API Routes:
 
 **Meeting Routes**
 - GET /meetings/:meeting_id
-- POST /users/:user_id/meetings
-- PATCH /meetings/:meeting_id
-- DELETE /meeting/:meeting_id
 - GET /meetings/:meeting_id/participants
 
 **Webinar Routes**
 - GET /webinars/:webinar_id
-- POST /users/:user_id/webinars
-- PATCH /webinars/:webinar_id
-- DELETE /webinars/:webinar_id
+- GET /webinars/:webinar_id/panelists
 - GET /webinars/:webinar_id/panelists
 
 **User Routes**
 - GET /users
 - GET /users/:user_id
-- POST /users
-- GET /users/:user_id/settings
-- PATCH /users/:user_id/settings
 
 ### Add new routes
 To add new routes, create a new file in the routes directory, load and access environment variables, and create a Blueprint for the new routes before defining them. Finally, import all the routes into your app.py file and register with the Blueprint.
