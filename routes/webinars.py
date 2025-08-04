@@ -34,7 +34,14 @@ def get_webinar(webinar_id):
 def get_webinar_panelists(webinar_id):
     headers=g.header_config
     try:
-        response = requests.get(f"{ZOOM_API_BASE_URL}/webinars/{webinar_id}/panelists", headers=headers)
+        # Get query parameters
+        page_size = request.args.get('page_size', '30')
+        
+        # Build URL with parameters
+        url = f"{ZOOM_API_BASE_URL}/webinars/{webinar_id}/panelists"
+        params = {'page_size': page_size}
+        
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
         data = response.json()
         return jsonify(data)
@@ -50,7 +57,14 @@ def get_webinar_panelists(webinar_id):
 def get_webinar_participants(webinar_id):
     headers=g.header_config
     try:
-        response = requests.get(f"{ZOOM_API_BASE_URL}/past_webinars/{webinar_id}/participants", headers=headers)
+        # Get query parameters
+        page_size = request.args.get('page_size', '300')
+        
+        # Build URL with parameters
+        url = f"{ZOOM_API_BASE_URL}/past_webinars/{webinar_id}/participants"
+        params = {'page_size': page_size}
+        
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
         data = response.json()
         return jsonify(data)

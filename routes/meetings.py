@@ -34,7 +34,14 @@ def get_meeting(meeting_id):
 def get_meeting_participants(meeting_id):
     headers=g.header_config
     try:
-        response = requests.get(f"{ZOOM_API_BASE_URL}/past_meetings/{meeting_id}/participants", headers=headers)
+        # Get query parameters
+        page_size = request.args.get('page_size', '30')
+        
+        # Build URL with parameters
+        url = f"{ZOOM_API_BASE_URL}/past_meetings/{meeting_id}/participants"
+        params = {'page_size': page_size}
+        
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
         data = response.json()
         return jsonify(data)

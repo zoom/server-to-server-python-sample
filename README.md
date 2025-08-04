@@ -83,7 +83,7 @@ Your server now provides the following API Routes:
 **Webinar Routes**
 - GET /webinars/:webinar_id
 - GET /webinars/:webinar_id/panelists
-- GET /webinars/:webinar_id/panelists
+- GET /past_webinars/:webinar_id/panelists
 
 **User Routes**
 - GET /users

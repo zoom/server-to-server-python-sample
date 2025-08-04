@@ -18,7 +18,14 @@ users_bp = Blueprint('users', __name__)
 def get_users():
     headers=g.header_config
     try:
-        response = requests.get(f"{ZOOM_API_BASE_URL}/users", headers=headers)
+        # Get query parameters
+        page_size = request.args.get('page_size', '30')
+        
+        # Build URL with parameters
+        url = f"{ZOOM_API_BASE_URL}/users"
+        params = {'page_size': page_size}
+        
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
         data = response.json()
         return jsonify(data)
